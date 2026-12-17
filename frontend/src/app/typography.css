@@ -1,0 +1,106 @@
+/* Public text roles share the existing responsive scale from globals.css. */
+html:root { --type-size-h2: clamp(30px, 4vw, 48px); }
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: var(--type-tracking-heading);
+}
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) h1 {
+  font-size: var(--type-size-banner);
+  font-weight: 500;
+  line-height: 1.1;
+}
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) h2 {
+  font-size: var(--type-size-h2);
+  font-weight: 500;
+  line-height: 1.2;
+}
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) h3 {
+  font-size: var(--type-size-h3);
+  line-height: 1.3;
+}
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) h4 {
+  font-size: var(--type-size-h4);
+  line-height: 1.3;
+}
+
+/* Named roles take precedence over an element's semantic heading level. */
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) :is(.heading-section, .heading-cta, .type-h2, .home-portfolio-heading, .home-end-title) {
+  font-family: var(--font-heading);
+  font-size: var(--type-size-h2);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--type-tracking-heading);
+}
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) :is(.heading-subsection, .type-h3, .subheading, .home-approach-step-title, .home-end-testimonial-highlight, .svc-supporting a > span) {
+  font-family: var(--font-heading);
+  font-size: var(--type-size-h3);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--type-tracking-heading);
+}
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) :is(.heading-card, .type-card-title, .card-title, .home-service-preview > span, .home-end-footer-brand h2) {
+  font-family: var(--font-heading);
+  font-size: var(--type-size-card-title);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--type-tracking-heading);
+}
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) :is(.heading-nested, .type-h4) {
+  font-size: var(--type-size-h4);
+  font-weight: 600;
+  line-height: 1.3;
+}
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) :is(.heading-hero, .type-hero, .home-banner-copy h1) {
+  font-family: var(--font-heading);
+  font-size: var(--type-size-hero);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: var(--type-tracking-heading);
+}
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) :is(.heading-detail, .type-project-title) {
+  font-size: var(--type-size-project-title);
+  font-weight: 500;
+  line-height: 1.1;
+}
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) .heading-product {
+  font-size: var(--type-size-product-title);
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) :is(p:not(.home-stat-value, .stat-value, .stat-number, .counter, .text-stat, .type-stat, .text-stat-label), .text-body, .type-body, .public-rich, .svc-rich) {
+  font-family: var(--font-body);
+  font-size: var(--type-size-body);
+  font-weight: 400;
+  line-height: var(--type-leading-body);
+  letter-spacing: var(--type-tracking-body);
+}
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) :is(.text-intro, .type-intro, .public-hero p, .projects-introduction p, .project-detail-subtitle, .project-cta p, .home-banner-description, .about-banner-description, .home-banner-about-description, .home-portfolio-intro, .home-portfolio-description, .home-approach-description, .home-end-intro, .home-end-cta-description, .svc-hero-bottom > p, .svc-introduction, .svc-introduction p, .svc-introduction .svc-rich) {
+  font-size: var(--type-size-intro);
+  line-height: var(--type-leading-body);
+}
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) :is(.text-description, .type-card-description, .content-card p, .scope-item p) {
+  font-size: var(--type-size-card-description);
+  font-weight: 400;
+  line-height: var(--type-leading-body);
+}
+
+/* Eyebrows can be headings, paragraphs or labels without changing their appearance. */
+html:root body :is(main, .home-end-footer, .project-footer, .site-footer) :is(.eyebrow, .text-eyebrow, .type-eyebrow, [class*="-eyebrow"], .home-services-label, .home-clients-heading > p, .home-portfolio-introduction > p:first-child, .svc-step-label, .project-card-caption p) {
+  font-family: var(--font-body);
+  font-size: var(--type-size-eyebrow);
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+html:root body .home-end-footer nav h2,
+html:root body .home-end-footer-connect > h2 {
+  font-family: var(--font-body);
+  font-size: var(--type-size-eyebrow);
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: .12em;
+}
+html:root body main .home-portfolio-introduction h2 { white-space: normal; text-wrap: balance; }

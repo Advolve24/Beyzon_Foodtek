@@ -1,0 +1,29 @@
+.editor-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: -10px 0 22px;
+  color: #bdbdbd;
+  font-size: 12px;
+}
+.editor-back:hover { color: #fff; }
+.record-page { max-width: 1100px; min-width: 0; }
+.form-section-heading { grid-column: 1 / -1; margin: 10px 0 0; padding: 16px 0 0; border-top: 1px solid #6666; }
+.form-section-heading:first-child { border: 0; padding-top: 0; margin-top: 0; }
+.publishing-hint { margin-right: auto; max-width: 360px; font-size: 11px; line-height: 1.6; color: inherit; opacity: .75; }
+.record-page > form > footer { flex-wrap: wrap; }
+.record-page > form > footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 18px 26px;
+  border-top: 1px solid #333;
+  border-radius: 0 0 13px 13px;
+  background: #141414;
+}
+@media (max-width: 800px) {
+  .record-page > form > footer { padding: 15px 20px; }
+}

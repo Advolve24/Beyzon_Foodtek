@@ -1,0 +1,50 @@
+:root { --radius-card: 32px; }
+@media (max-width: 700px) { :root { --radius-card: 24px; } }
+
+/* A shared surface radius keeps cards consistent across public routes. */
+:root body :is(
+  .content-card,
+  .scope-item,
+  .client-slider > div,
+  .home-stat,
+  .home-service-preview,
+  .home-portfolio-film-card,
+  .home-portfolio-card,
+  .home-work-card,
+  .home-approach-stage,
+  .home-approach-step,
+  .home-end-testimonial,
+  .home-end-faq-item,
+  .home-end-article > a,
+  .home-end-footer-brand,
+  .project-card,
+  .project-product,
+  .project-carousel-gallery .project-carousel-rail > img,
+  .project-cta,
+  .project-empty,
+  .gallery-image,
+  .section-image,
+  .svc-horizontal-card,
+  .svc-index-card,
+  .svc-side-stack .svc-index-panels,
+  .svc-flip-card,
+  .svc-layered-card,
+  .svc-banner > img
+) { border-radius: var(--radius-card); }
+
+/* Clip media at the same corners as its card without clipping slider rails. */
+:root body :is(
+  .content-card,
+  .home-service-preview,
+  .home-portfolio-film-card,
+  .home-portfolio-card,
+  .home-work-card,
+  .home-end-article > a,
+  .project-card,
+  .project-product
+) { overflow: hidden; }
+:root body .home-end-article-image { border-radius: inherit; }
+
+/* The call to action and footer share one continuous outer frame. */
+:root body .home-end-cta { border-radius: var(--radius-card) var(--radius-card) 0 0; }
+:root body .home-end-footer { border-radius: 0 0 var(--radius-card) var(--radius-card); }

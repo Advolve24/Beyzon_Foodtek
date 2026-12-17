@@ -1,0 +1,1 @@
+export default async function teardown() { try { await fetch('http://127.0.0.1:5015/api/__test_cleanup', { method: 'POST', signal: AbortSignal.timeout(5000) }); } catch { /* API may already have stopped. */ } }

@@ -1,0 +1,61 @@
+.circular-reveal-button {
+  --reveal-bg: var(--page-bg, #fafafa);
+  --reveal-ink: var(--page-fg, #151515);
+  --reveal-time: 500ms;
+  --reveal-ease: cubic-bezier(.22, 1, .36, 1);
+}
+.circular-reveal-button[data-reveal-tone='light'],
+.project-enquiry-dialog .circular-reveal-button {
+  --reveal-bg: #151515;
+  --reveal-ink: #fff;
+}
+.circular-reveal-button[data-reveal-tone='dark'] {
+  --reveal-bg: #fff;
+  --reveal-ink: #151515;
+}
+.circular-reveal-default { gap: 12px; padding: 11px 22px; border: 1px solid transparent; font: inherit; }
+
+/* Outrank legacy CTA hover rules without changing their size or placement. */
+html .circular-reveal-button.circular-reveal-button[data-reveal-tone] {
+  border: 1px solid var(--reveal-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--reveal-ink);
+  box-shadow: none;
+  text-shadow: none;
+  text-decoration: none;
+  opacity: 1;
+  transition: color var(--reveal-time) var(--reveal-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.circular-reveal-fill {
+  background: var(--reveal-ink);
+  clip-path: circle(0px at var(--reveal-x, 90%) var(--reveal-y, 50%));
+  transition: clip-path var(--reveal-time) var(--reveal-ease);
+}
+.circular-reveal-text-arrow { display: inline-block; }
+html .circular-reveal-button.home-end-text-link[data-reveal-tone] { padding: 11px 22px; }
+html .circular-reveal-button.circular-reveal-button[data-reveal-tone]:not(:disabled):focus-visible {
+  color: var(--reveal-bg);
+  outline: 2px solid var(--reveal-ink);
+  outline-offset: 4px;
+}
+.circular-reveal-button:not(:disabled):focus-visible > .circular-reveal-fill {
+  clip-path: circle(var(--reveal-radius, 150%) at var(--reveal-x, 90%) var(--reveal-y, 50%));
+}
+@media (hover: hover) and (pointer: fine) {
+  html .circular-reveal-button.circular-reveal-button[data-reveal-tone]:not(:disabled):hover { color: var(--reveal-bg); }
+  .circular-reveal-button:not(:disabled):hover > .circular-reveal-fill {
+    clip-path: circle(var(--reveal-radius, 150%) at var(--reveal-x, 90%) var(--reveal-y, 50%));
+  }
+}
+.circular-reveal-button:disabled { cursor: wait; }
+@media (prefers-reduced-motion: reduce) {
+  html .circular-reveal-button.circular-reveal-button[data-reveal-tone],
+  .circular-reveal-button .circular-reveal-fill { transition: none; }
+}
+@media (forced-colors: active) {
+  html .circular-reveal-button.circular-reveal-button[data-reveal-tone],
+  html .circular-reveal-button.circular-reveal-button[data-reveal-tone]:not(:disabled):is(:hover, :focus-visible) { border-color: ButtonText; color: ButtonText; background: ButtonFace; }
+  .circular-reveal-fill { display: none; }
+}

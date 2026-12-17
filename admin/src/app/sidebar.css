@@ -1,0 +1,96 @@
+/* The navigation uses the available height rather than scrolling its contents. */
+.sidebar {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.sidebar-brand, .sidebar-eyebrow { flex-shrink: 0; }
+.sidebar nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 530px;
+  gap: clamp(2px, .65dvh, 7px);
+  margin: clamp(10px, 2dvh, 24px) 0 8px;
+}
+.sidebar nav a {
+  height: 100%;
+  min-height: 0;
+  max-height: 46px;
+  padding: 0 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.sidebar-signout {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  min-height: 36px;
+  margin-top: auto;
+  padding: 10px 12px 0;
+  border: 0;
+  border-top: 1px solid #292929;
+  background: transparent;
+  text-align: left;
+  font-size: 12px;
+  color: #aaa;
+}
+.sidebar-signout:hover { color: #fff; }
+@media (max-height: 700px) {
+  .sidebar { padding-top: 16px; padding-bottom: 12px; }
+  .sidebar-eyebrow { margin-top: 10px; padding-bottom: 12px; }
+  .sidebar nav { gap: 3px; margin-top: 12px; }
+  .sidebar nav a { font-size: 13px; }
+  .sidebar-signout { min-height: 32px; padding-top: 7px; }
+}
+@media (max-height: 560px) {
+  .sidebar { padding-top: 10px; padding-bottom: 8px; }
+  .sidebar-brand .brand { width: 164px; }
+  .sidebar-eyebrow { margin-top: 7px; padding-bottom: 8px; font-size: 9px; }
+  .sidebar nav { gap: 2px; margin-top: 8px; margin-bottom: 6px; }
+  .sidebar nav a { gap: 10px; padding: 0 10px; font-size: 12px; }
+  .sidebar nav a > svg { width: 17px; height: 17px; }
+}
+@media (max-width: 800px) and (min-height: 421px) {
+  .sidebar .mobile-close { top: 103px; right: 7px; }
+}
+@media (max-width: 800px) and (min-height: 561px) and (max-height: 700px) {
+  .sidebar .mobile-close { top: 88px; }
+}
+@media (max-width: 800px) and (min-height: 421px) and (max-height: 560px) {
+  .sidebar .mobile-close { top: 68px; }
+}
+/* Short landscape screens use the existing drawer with two columns of links. */
+@media (max-height: 420px) {
+  .sidebar {
+    width: min(440px, calc(100vw - 24px));
+    padding: 8px 12px;
+    transform: translateX(-100%);
+    transition: transform .2s;
+  }
+  .sidebar.is-open { transform: translateX(0); }
+  .sidebar-brand .brand { width: 155px; }
+  .sidebar-eyebrow { display: none; }
+  .sidebar nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: 3px 8px;
+    margin: 8px 0 6px;
+    max-height: none;
+  }
+  .sidebar nav a { gap: 7px; padding: 0 7px; font-size: 12px; }
+  .sidebar nav small { font-size: 9px; }
+  .sidebar-signout { min-height: 28px; padding: 5px 7px 0; }
+  .sidebar .mobile-close { display: inline-flex; top: 10px; right: 10px; }
+  .mobile-menu { display: inline-flex; }
+  .sidebar-scrim { position: fixed; inset: 0; background: #0009; z-index: 19; }
+  .admin-main { margin-left: 0; }
+}
+@media (max-height: 420px) and (max-width: 380px) {
+  .sidebar nav a { gap: 5px; padding: 0 5px; font-size: 11px; }
+  .sidebar nav a > svg { width: 16px; height: 16px; }
+}

@@ -1,0 +1,7 @@
+/* Keep the About page's section rhythm separate from other public routes. */
+.site-main:has(> .about-banner) { --about-section-space: var(--section-space); }
+.site-main:has(> .about-banner) > :is(.public-section, .home-stats, .home-clients) { border-bottom: 0; }
+
+@media (max-width: 900px) {
+  .site-main:has(> .about-banner) > :is(.public-section, .home-stats, .home-clients) { padding-inline: 5%; }
+}

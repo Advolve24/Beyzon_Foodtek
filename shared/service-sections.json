@@ -1,0 +1,10 @@
+{
+  "serviceScope": { "label": "Service Scope", "layouts": ["horizontalStackingCards", "interactiveIndex"] },
+  "contentList": { "label": "Content List", "layouts": ["animatedList", "numberedGrid"] },
+  "integratedApproach": { "label": "Integrated Approach", "layouts": ["wordHighlight", "imageReveal"] },
+  "categorisedContent": { "label": "Categorised Content", "layouts": ["sideNavigationStack", "fullscreenCardReveal", "stickyLayeredCards"] },
+  "productPortfolio": { "label": "Product Portfolio", "layouts": ["masonryMarquee"] },
+  "processJourney": { "label": "Process Journey", "layouts": ["stickyNumberReveal"] },
+  "supportingServices": { "label": "Supporting Services", "layouts": ["animatedLinks"] },
+  "bottomCTA": { "label": "Bottom CTA", "layouts": ["minimalCTA"] }
+}

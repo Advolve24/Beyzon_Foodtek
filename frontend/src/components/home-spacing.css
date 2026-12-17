@@ -1,0 +1,2 @@
+/* Homepage sections use the shared public-page spacing token. */
+.site-main:has(> .home-banner-scroll-scene) { --home-section-space: var(--section-space); }

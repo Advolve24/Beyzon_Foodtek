@@ -1,0 +1,23 @@
+{
+  "name": "beyzon",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "admin",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n WEBSITE,ADMIN,API \"npm run dev:frontend\" \"npm run dev:admin\" \"npm run dev:backend\"",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:admin": "npm run dev --workspace=admin -- --port 3001",
+    "dev:backend": "npm run dev --workspace=backend",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspace=frontend && npm run lint --workspace=admin",
+    "test": "npm test --workspace=backend",
+    "test:browser": "npm run test:browser --workspace=admin"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}

@@ -1,0 +1,14 @@
+.about-purpose.public-section { padding: clamp(56px, 6vw, 112px) 8%; background: var(--page-bg); color: var(--page-fg); }
+.about-purpose-header { margin-bottom: clamp(32px, 4vw, 56px); }
+.about-purpose .about-purpose-header .eyebrow { margin: 0; text-transform: uppercase; }
+.about-purpose-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.about-purpose-statement { min-width: 0; padding: 0 clamp(32px, 5vw, 96px) 24px 0; }
+.about-purpose .about-purpose-statement h2 { margin: 0 0 20px; }
+.about-purpose-statement p { max-width: 700px; margin: 0; color: var(--page-fg); }
+.about-purpose-mission { padding-right: 0; padding-left: clamp(32px, 5.8vw, 112px); border-left: 1px solid var(--page-border); }
+@media (max-width: 767px) {
+  .about-purpose.public-section { padding-inline: 5%; }
+  .about-purpose-grid { grid-template-columns: 1fr; gap: 32px; }
+  .about-purpose-statement { padding: 0; }
+  .about-purpose-mission { padding-top: 32px; border-left: 0; border-top: 1px solid var(--page-border); }
+}

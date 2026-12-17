@@ -1,0 +1,78 @@
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid #434343;
+  border-radius: 50%;
+}
+.theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #20242b;
+  --theme-muted: #606873;
+  --theme-border: #d8dce2;
+  --theme-soft: #f3f5f7;
+}
+:root[data-theme='light'] .admin-app { background: #fff; }
+:root[data-theme='light'] :is(.sidebar, .panel, .stat-card, .modal) {
+  background: #fff;
+  color: var(--foreground);
+  border-color: var(--theme-border);
+  box-shadow: none;
+}
+:root[data-theme='light'] :is(.sidebar-eyebrow, .sidebar-signout, .quick-links h2, .tabs, .summary-row, td) { border-color: var(--theme-border); }
+:root[data-theme='light'] :is(small, .muted, .sidebar-eyebrow, .sidebar-signout, .page-heading p, .stat-card span, .panel-title a, .filter-bar label, .pagination, .empty, .text-button, .loading, .editor-back, .tabs button) { color: var(--theme-muted); }
+:root[data-theme='light'] :is(.stat-card svg, th, td, .field, .record-name, .empty h3) { color: var(--foreground); }
+:root[data-theme='light'] :is(.sidebar nav a:hover, .icon-button:hover, .secondary:hover, .rich-toolbar button:hover, .pagination button:hover, .type-filters button:hover) { background: #e9edf1; }
+:root[data-theme='light'] .sidebar nav a.active { background: #edf0f4; box-shadow: inset 0 0 0 1px var(--theme-border); }
+:root[data-theme='light'] :is(.nav-count, .avatar, .badge, .status-select, th, .rich-toolbar, .repeat-card, .pagination button) {
+  background: var(--theme-soft);
+  border-color: var(--theme-border);
+  color: var(--foreground);
+}
+:root[data-theme='light'] :is(input, select, textarea, .reference-list, .rich-editor, .upload-field, .upload-button, .repeat-heading button, .search-box, .theme-toggle, .type-filters button) {
+  border-color: var(--theme-border);
+  color: var(--foreground);
+}
+:root[data-theme='light'] :is(input, select, textarea) { background: #fff; }
+:root[data-theme='light'] input::placeholder,
+:root[data-theme='light'] textarea::placeholder { color: #747c87; }
+:root[data-theme='light'] :is(input, select, textarea, [contenteditable]):focus { outline-color: #67788e; }
+:root[data-theme='light'] input[type='checkbox'] { accent-color: #20242b; }
+:root[data-theme='light'] .search-box input { background: transparent; }
+:root[data-theme='light'] .notification i { background: #20242b; }
+:root[data-theme='light'] .primary,
+:root[data-theme='light'] .type-filters button.selected { color: #fff; background: #20242b; border-color: #20242b; }
+:root[data-theme='light'] .primary:hover { background: #3b424d; border-color: #3b424d; }
+:root[data-theme='light'] .secondary { color: var(--foreground); border-color: #b8c0ca; }
+:root[data-theme='light'] :is(.clickable:hover, tbody tr:hover, .summary-row:hover) { background: #f7f8fa; }
+:root[data-theme='light'] .tabs button.active { color: var(--foreground); border-color: var(--foreground); }
+:root[data-theme='light'] :is(.error-banner, .notice) { background: var(--theme-soft); border-color: var(--theme-border); }
+:root[data-theme='light'] .error-banner { background: #fff5f5; border-color: #d9a3a3; color: #862d2d; }
+:root[data-theme='light'] .form-error { color: #a12d2d; }
+:root[data-theme='light'] .empty svg { color: #7a8491; }
+:root[data-theme='light'] :is(.editor-back:hover, .sidebar-signout:hover) { color: #111827; }
+:root[data-theme='light'] :is(.modal > header, .modal footer, .record-page > form > footer) { background: #fafbfc; border-color: var(--theme-border); }
+:root[data-theme='light'] .modal::backdrop { background: #18202b66; }
+:root[data-theme='light'] .repeater .repeater .repeat-card { background: #fff; }
+:root[data-theme='light'] .upload-preview { background: var(--theme-soft); }
+
+/* The saved admin preference also applies when returning to sign-in. */
+:root[data-theme='light'] .login-page { background: radial-gradient(ellipse at 68% 46%, #fff, #f3f5f7 70%); }
+:root[data-theme='light'] :is(.login-heading p, .login-form .forgot) { color: var(--theme-muted); }
+:root[data-theme='light'] :is(.login-form > label, .login-input svg, .login-input input) { color: var(--foreground); }
+:root[data-theme='light'] .login-input { background: #fff; border-color: #b8c0ca; }
+:root[data-theme='light'] .login-input:focus-within { border-color: #67788e; outline-color: #67788e33; }
+:root[data-theme='light'] .login-input input { background: transparent; }
+:root[data-theme='light'] .login-submit { background: #20242b; color: #fff; }
+:root[data-theme='light'] .login-submit:hover { background: #3b424d; }
+:root[data-theme='light'] .login-sweep { background: linear-gradient(90deg, transparent 58%, #20242b06); }
+:root[data-theme='light'] .login-caption { color: #fff; }
+:root[data-theme='light'] .help-modal p { color: var(--theme-muted); }
+
+@media (max-width: 450px) {
+  .header-tools { gap: 8px; }
+  .header-tools .search-box { min-width: 0; }
+}

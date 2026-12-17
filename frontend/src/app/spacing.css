@@ -1,0 +1,37 @@
+/* Shared public-page section rhythm; hero and card interiors retain their geometry. */
+:root { --section-space: clamp(40px, 5vw, 80px); }
+
+html:root body main > :is(
+  .public-section,
+  .home-services,
+  .home-stats,
+  .home-clients,
+  .home-end-section,
+  .home-portfolio-section,
+  .projects-introduction,
+  .projects-explore,
+  .project-section
+) { padding-block: var(--section-space); margin-block: 0; }
+
+html:root body main .home-banner-about { padding-block: var(--section-space); }
+
+/* Spacing stays outside viewport-based scenes so scroll measurements remain valid. */
+html:root body main > :is(.home-portfolio-scene, .home-work-scene, .home-approach) {
+  margin-block: var(--section-space);
+}
+html:root body main .home-work-scene:not([data-work-sticky]) > .home-work {
+  padding-block: var(--section-space);
+}
+
+html:root body main > .svc-page { --svc-space: var(--section-space); }
+html:root body main > .svc-page > :is(.svc-introduction, .svc-section) {
+  padding-block: var(--section-space);
+  margin-block: 0;
+}
+
+/* Preserve the continuous frame between the homepage call to action and footer. */
+html:root body main > .home-end-cta-wrap {
+  margin-block: 0;
+  padding-block: var(--section-space) 0;
+}
+html:root body main > .project-cta { margin-block-start: var(--section-space); }

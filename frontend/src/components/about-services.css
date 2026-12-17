@@ -1,0 +1,29 @@
+.about-services { background: var(--page-bg); color: var(--page-fg); }
+.about-services-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 32px; }
+.about-services-heading > div { max-width: 640px; }
+.about-services-heading .eyebrow { margin: 0 0 18px; }
+.about-services .about-services-heading h2 { margin: 0; }
+.about-services-heading > a { flex-shrink: 0; }
+.about-services-grid { display: flex; gap: 24px; }
+.about-service-card { position: relative; isolation: isolate; display: flex; flex: 1 1 0%; align-items: flex-end; min-width: 0; min-height: clamp(280px, 26vw, 380px); overflow: hidden; border-radius: var(--radius-card, 32px); background: var(--page-raised); color: #fff; transition: flex-grow .7s cubic-bezier(.22, 1, .36, 1); }
+.about-service-card > img { object-fit: cover; transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+.about-service-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #0000 20%, #0003 55%, #000c 100%); pointer-events: none; }
+.about-service-caption { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; width: 100%; padding: clamp(24px, 2.5vw, 36px); }
+.about-service-caption h3 { margin: 0; }
+.about-service-arrow { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 1px solid #ffffff90; border-radius: 50%; }
+.about-service-card:focus-visible { outline: 2px solid var(--page-fg); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .about-service-card:hover > img { transform: scale(1.035); } }
+@media (min-width: 701px) {
+  .about-services-grid:focus-within .about-service-card:focus { flex-grow: 1.8; }
+}
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
+  .about-services-grid:not(:focus-within) .about-service-card:hover { flex-grow: 1.8; }
+}
+@media (max-width: 767px) {
+  .about-services-heading { align-items: flex-start; flex-direction: column; gap: 24px; }
+}
+@media (max-width: 700px) {
+  .about-services-grid { gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 8px; }
+  .about-service-card { flex: 0 0 82%; min-height: 300px; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .about-service-card, .about-service-card > img { transition: none; } }
