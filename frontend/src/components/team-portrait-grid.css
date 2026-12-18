@@ -1,0 +1,48 @@
+.team-page-heading { padding: clamp(48px, 5vw, 80px) 8% 12px; color: var(--page-fg); background: var(--page-bg); text-align: center; }
+.team-page-heading > .eyebrow { margin: 0 0 18px; text-transform: uppercase; }
+.team-page-heading > h1 { max-width: 1100px; margin: 0 auto 20px; text-wrap: balance; }
+.team-page-heading > h1 > span { color: inherit; }
+.team-page-heading > .text-intro { max-width: 670px; margin: 0 auto; color: var(--page-muted); text-wrap: balance; }
+.team-portrait-section { background: var(--page-bg); color: var(--page-fg); overflow-x: clip; }
+html:root body main > .public-section.team-portrait-section { padding-block-start: 8px; padding-inline: 3%; }
+.team-portrait-stage { max-width: 1600px; margin-inline: auto; padding: 28px 0 40px; }
+.team-portrait-grid { display: flex; align-items: stretch; gap: 16px; overflow-x: auto; scrollbar-width: none; scroll-behavior: auto; padding: 12px 8px 24px; direction: ltr; }
+.team-portrait-grid::-webkit-scrollbar { display: none; }
+.team-portrait-grid:focus-visible { outline: 2px solid var(--page-fg); outline-offset: -3px; border-radius: 16px; }
+.team-portrait { position: relative; flex: 0 0 clamp(220px, 20vw, 290px); min-width: 0; margin: 0; }
+.team-portrait:is(:hover, :focus-within) { z-index: 5; }
+.team-portrait-button { display: block; position: relative; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 16px; background: transparent; color: var(--page-fg); cursor: pointer; perspective: 1000px; text-align: center; }
+.team-portrait-flipper { position: absolute; inset: 0; display: block; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.22, 1, .36, 1); }
+.team-portrait-front, .team-portrait-back { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 8px 18px -12px #0006; }
+.team-portrait-front { overflow: hidden; background: var(--page-raised); }
+.team-portrait-front img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.team-portrait-back { inset: 0 auto auto 50%; width: 100%; min-height: 100%; box-sizing: border-box; gap: 10px; padding: clamp(12px, 1.5vw, 22px); border: 1px solid var(--page-border); background: var(--page-surface); transform: translateX(-50%) rotateY(180deg); font-family: var(--font-body); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.team-portrait-name { font-family: var(--font-heading); font-size: clamp(16px, 1.3vw, 20px); line-height: 1.2; font-weight: 600; }
+.team-portrait-role { font-weight: 500; }
+.team-portrait-qualification, .team-portrait-experience { color: var(--page-muted); }
+.team-portrait-button:is(:focus-visible, [data-flipped]) .team-portrait-flipper { transform: rotateY(180deg); }
+.team-portrait-button:focus-visible { outline: 2px solid var(--page-fg); outline-offset: 5px; }
+@media (hover: hover) { .team-portrait-button:hover .team-portrait-flipper { transform: rotateY(180deg); } }
+.team-portrait-caption { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; gap: 6px; padding: 54px 14px 20px; color: #fff; background: linear-gradient(transparent, #000c); text-align: center; }
+.team-portrait-caption strong { font-family: var(--font-heading); font-size: clamp(17px, 1.4vw, 21px); font-weight: 500; line-height: 1.2; }
+.team-portrait-caption > span { font-size: 12px; line-height: 1.5; }
+.team-slider-controls { display: flex; justify-content: flex-end; padding: 0 8px; }
+.team-slider-playback { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--page-border); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
+.team-slider-playback:focus-visible { outline: 2px solid var(--page-fg); outline-offset: 3px; }
+[data-team-reveal] .team-portrait { opacity: 0; transition: opacity .7s ease var(--portrait-delay); }
+[data-team-reveal] .team-portrait[data-visible] { opacity: 1; }
+[data-team-reveal] [data-team-copy] { opacity: 0; transform: translateY(24px); transition: opacity 1s ease, transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+[data-team-reveal] [data-team-copy]:nth-child(2) { transition-delay: .12s; }
+[data-team-reveal] [data-team-copy]:nth-child(3) { transition-delay: .24s; }
+[data-team-reveal] [data-team-copy][data-visible] { opacity: 1; transform: translateY(0); }
+@media (max-width: 700px) {
+  .team-portrait { flex-basis: clamp(210px, 65vw, 260px); }
+  .team-portrait-grid { gap: 12px; }
+  .team-portrait-stage { padding-top: 16px; }
+  .team-portrait-back { font-size: 12px; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-team-reveal] .team-portrait { opacity: 1; transition: none; }
+  [data-team-reveal] [data-team-copy] { opacity: 1; transform: none; transition: none; }
+  .team-portrait-flipper { transition: none; }
+}

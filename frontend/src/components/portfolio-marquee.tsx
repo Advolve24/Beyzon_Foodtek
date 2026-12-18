@@ -9,6 +9,7 @@ import { ArrowRight, ArrowUpRight, Layers3, Pause, Play } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import './portfolio-marquee.css';
+import { mediaWithPreviews, portfolioPreviews } from '@/lib/home-media-previews';
 
 gsap.registerPlugin(useGSAP);
 
@@ -116,8 +117,8 @@ export function MarqueeRow({ items, row, paused, label }: { items: PortfolioItem
       <div ref={group} className={`home-portfolio-group flex w-max shrink-0 gap-3 pr-3 sm:gap-4 sm:pr-4`}>
         {items.map(item => <Link key={item.id} href={item.href} className={`home-portfolio-card ${cardWidth} relative flex h-[170px] shrink-0 items-end overflow-hidden rounded-2xl sm:h-[210px] lg:h-[240px]`}>
           <div className="home-portfolio-placeholder" aria-hidden="true"><Layers3 size={48} strokeWidth={.7} /></div>
-          {item.image && /* eslint-disable-next-line @next/next/no-img-element */
-            <img src={item.image} alt="" loading="lazy" decoding="async" width={640} height={420} className="home-portfolio-image" onError={event => { event.currentTarget.style.display = 'none'; }} />}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={item.image || '/images/project-processing-hd.jpg'} alt="" loading="lazy" decoding="async" width={640} height={420} className="home-portfolio-image" onError={event => { if (!event.currentTarget.src.endsWith('/images/project-processing-hd.jpg')) event.currentTarget.src = '/images/project-processing-hd.jpg'; }} />
           <div className={`home-portfolio-caption relative z-10 flex w-full items-end justify-between gap-4 p-5 sm:p-6`}>
             <h3>{item.title}</h3>{item.description && <div className="svc-rich" dangerouslySetInnerHTML={{ __html: normalizeRichText(item.description, 3) }} />}<span className="home-portfolio-arrow"><ArrowUpRight size={19} aria-hidden="true" /></span>
           </div>
@@ -127,7 +128,8 @@ export function MarqueeRow({ items, row, paused, label }: { items: PortfolioItem
   </div>;
 }
 
-export default function PortfolioMarquee({ items, error, heading, description, headingId = 'home-product-portfolio-title', rowCount = 2 }: { items: PortfolioItem[]; error?: string; heading?: string; description?: string; headingId?: string; rowCount?: number }) {
+export default function PortfolioMarquee({ items: publishedItems, error, heading, description, headingId = 'home-product-portfolio-title', rowCount = 2 }: { items: PortfolioItem[]; error?: string; heading?: string; description?: string; headingId?: string; rowCount?: number }) {
+  const items = mediaWithPreviews<PortfolioItem>(publishedItems, portfolioPreviews, error);
   const section = useRef<HTMLElement>(null);
   useRevealHydrated(section);
   const [paused, setPaused] = useState(false);
@@ -151,8 +153,9 @@ export default function PortfolioMarquee({ items, error, heading, description, h
         </div>
       </div>
     </div>
-    {error ? <p role="status" className="px-[5%] lg:px-[8%]">Product Portfolio is temporarily unavailable. Please try again shortly.</p> : items.length ? <div className={`home-portfolio-marquee flex flex-col gap-3 sm:gap-4`}>
+    <div className={`home-portfolio-marquee flex flex-col gap-3 sm:gap-4`}>
       {rows.map((entries, row) => <MarqueeRow key={row} items={entries} row={row} paused={paused} />)}
-    </div> : <p className="px-[5%] lg:px-[8%]">Our Product Portfolio is being updated. Explore it again soon.</p>}
+    </div>
+    {items === portfolioPreviews && <p className="sr-only" role="status">Showing portfolio preview images until published categories are available.</p>}
   </section>;
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import Image from 'next/image';
+import Image from './content-image';
 import { ArrowUpRight, X } from 'lucide-react';
 import { asset, type Content } from '@/lib/content';
 import { normalizeRichText } from '@/lib/rich-text';
@@ -71,7 +71,7 @@ export default function AboutFounders({ members, error }: { members: Content[]; 
             const isOpen = expanded && isSelected;
             return <article className="about-founder-card" data-profile-expanded={isOpen ? '' : undefined} key={keyOf(member)}>
               <div className="about-founder-front"><div className="about-founder-portrait">
-                {member.profileImage ? <Image unoptimized fill src={portraitOf(member)} alt={nameOf(member)} sizes="(max-width: 600px) 100px, (max-width: 900px) 160px, 220px" />
+                {member.profileImage ? <Image unoptimized fill fallback="/images/placeholders/person.svg" src={portraitOf(member)} alt={nameOf(member)} sizes="(max-width: 600px) 100px, (max-width: 900px) 160px, 220px" />
                   : <span className="about-founder-placeholder heading-hero" aria-hidden="true">{initialsOf(member)}</span>}
               </div>
               <div className="about-founder-caption">

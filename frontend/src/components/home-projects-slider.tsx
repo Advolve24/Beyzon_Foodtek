@@ -9,10 +9,12 @@ import type { Swiper as SwiperInstance } from 'swiper';
 import GlassButton from './glass-button';
 import 'swiper/css';
 import './home-projects.css';
+import { mediaWithPreviews, projectPreviews } from '@/lib/home-media-previews';
 
 type Project = { id: string; title: string; description: string; image: string; href: string };
 
 export default function HomeProjectsSlider({ projects, error }: { projects: Project[]; error?: string }) {
+  const entries = mediaWithPreviews(projects, projectPreviews, error);
   const slider = useRef<SwiperInstance | null>(null);
   const scene = useRef<HTMLDivElement | null>(null);
   const section = useRef<HTMLElement | null>(null);
@@ -20,7 +22,7 @@ export default function HomeProjectsSlider({ projects, error }: { projects: Proj
   const syncingFromScroll = useRef(false);
   const [active, setActive] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const featured = projects.slice(0, 4);
+  const featured = entries.slice(0, 4);
   const total = featured.length + 1;
   const current = featured[active];
   const hasDescription = !current || current.description.trim().toLowerCase() !== current.title.trim().toLowerCase();
@@ -36,7 +38,7 @@ export default function HomeProjectsSlider({ projects, error }: { projects: Proj
   useEffect(() => {
     const wrapper = scene.current;
     const stage = section.current;
-    if (!wrapper || !stage || !featured.length || error) return;
+    if (!wrapper || !stage || !featured.length) return;
     const desktop = window.matchMedia('(min-width: 1024px) and (min-height: 650px) and (pointer: fine)');
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
@@ -108,7 +110,7 @@ export default function HomeProjectsSlider({ projects, error }: { projects: Proj
       <p className="home-work-eyebrow">Projects<span aria-hidden="true" /></p>
       <h2 id="home-work-title">Our work.</h2>
     </div>
-    {error ? <p role="status" className="home-work-feedback">Projects are temporarily unavailable. Please try again shortly.</p> : !featured.length ? <p className="home-work-feedback">New projects are on their way.</p> : <>
+    <>
       <div className="home-work-heading" aria-live="polite" aria-atomic="true">
         <h3 key={current?.id || 'all-projects'} className="heading-subsection">{current?.title || 'More possibilities. More projects.'}</h3>
         {hasDescription && <p key={`${current?.id || 'all-projects'}-description`} className="text-intro">{current?.description || 'Explore the facilities and production lines we help bring to life.'}</p>}
@@ -134,8 +136,8 @@ export default function HomeProjectsSlider({ projects, error }: { projects: Proj
           {featured.map((project, index) => <SwiperSlide key={project.id}>
             {({ isActive }) => <Link className="home-work-card" href={project.href} tabIndex={isActive ? 0 : -1} aria-label={`View ${project.title}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="home-work-image" src={project.image || '/images/projects-plant.png'} alt={project.title} width={2400} height={1350} loading="lazy" decoding="async" onError={event => {
-                if (!event.currentTarget.src.endsWith('/images/projects-plant.png')) event.currentTarget.src = '/images/projects-plant.png';
+              <img className="home-work-image" src={project.image || '/images/project-production-hd.jpg'} alt={project.title} width={2400} height={1350} loading="lazy" decoding="async" onError={event => {
+                if (!event.currentTarget.src.endsWith('/images/project-production-hd.jpg')) event.currentTarget.src = '/images/project-production-hd.jpg';
               }} />
               <span className="home-work-index">{String(index + 1).padStart(2, '0')}</span>
               <span className="home-work-view">View Project<ArrowRight size={18} aria-hidden="true" /></span>
@@ -144,7 +146,7 @@ export default function HomeProjectsSlider({ projects, error }: { projects: Proj
           <SwiperSlide key="all-projects">
             {({ isActive }) => <div className="home-work-card home-work-card-all">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="home-work-image" src={featured[0]?.image || '/images/projects-plant.png'} alt="" width={2400} height={1350} loading="lazy" decoding="async" />
+              <img className="home-work-image" src={featured[0]?.image || '/images/project-production-hd.jpg'} alt="" width={2400} height={1350} loading="lazy" decoding="async" onError={event => { if (!event.currentTarget.src.endsWith('/images/project-production-hd.jpg')) event.currentTarget.src = '/images/project-production-hd.jpg'; }} />
               <div className="home-work-overlay">
                 <span className="home-work-overlay-eyebrow">Explore our portfolio</span>
                 <p>See the bigger picture.</p>
@@ -162,7 +164,8 @@ export default function HomeProjectsSlider({ projects, error }: { projects: Proj
           {Array.from({ length: total }, (_, index) => <button key={index} type="button" aria-label={index === featured.length ? 'View all projects slide' : `Show project ${index + 1}`} aria-current={active === index ? 'true' : undefined} onClick={() => slider.current?.slideTo(index)} />)}
         </div>
       </div>
-    </>}
+      {entries === projectPreviews && <p className="sr-only" role="status">Showing project preview images until published projects are available.</p>}
+    </>
   </section></div>;
 }
 

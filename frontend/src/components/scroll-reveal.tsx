@@ -20,6 +20,8 @@ const targets = [
   '.project-enquiry-trigger',
   '.home-services-header > div:first-child > *', '.home-services-intro > *', '.home-service-card:not([data-service-copy])',
   '.home-stats-eyebrow', '.home-stat',
+  '.services-listing-banner-copy > *', '.services-listing-introduction > div > *', '.services-listing-introduction > p',
+  '.services-listing-toolbar > div > *', '.services-listing-search', '.services-listing-filters', '.services-listing-count', '.services-listing-card', '.service-catalogue-detail > *',
   '.home-portfolio-eyebrow', '.home-portfolio-heading', '.home-portfolio-intro',
   '.home-portfolio-link', '.home-portfolio-pause', '.home-portfolio-row',
   '.home-work-header > div > *', '.home-work-all', '.home-work-media', '.home-work-number',

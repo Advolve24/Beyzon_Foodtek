@@ -23,15 +23,15 @@ html:not([data-theme='dark']) body:has(.home-banner-stage) {
 }
 
 /* Theme surfaces and text explicitly so media keep their original colors. */
-html[data-theme] .beyzon-header { background: color-mix(in srgb, var(--page-bg) 70%, transparent); color: var(--page-fg); color-scheme: inherit; }
+html[data-theme] .beyzon-header { background: transparent; color: var(--page-fg); color-scheme: inherit; }
 html[data-theme] .beyzon-header-brand::after { border-color: var(--page-border); }
 html[data-theme] .beyzon-header-brand .brand { background: #fff; border-radius: 4px; overflow: hidden; }
 html[data-theme] .home-banner-stage { background: var(--page-bg); }
-/* Keep banner photography underneath the glass without shifting the hero. */
-html body:has(:is(.home-banner-stage, .about-banner)) .beyzon-header { margin-bottom: calc(-1 * var(--site-header-height)); }
-html[data-theme] body:has(:is(.home-banner-stage, .about-banner)) .beyzon-header { background: #15151530; color: #fff; --page-fg: #fff; --page-bg: #151515; --page-border: #ffffff60; }
-body:has(:is(.home-banner-stage, .about-banner)) .beyzon-header-brand::after { display: none; }
-body:has(:is(.home-banner-stage, .about-banner)) .beyzon-header-brand { padding-right: 0; }
+/* Keep banner photography underneath the transparent header without shifting the hero. */
+html body:has(:is(.home-banner-stage, .about-banner, .services-listing-banner)) .beyzon-header { margin-bottom: calc(-1 * var(--site-header-height)); }
+html[data-theme] body:has(:is(.home-banner-stage, .about-banner, .services-listing-banner)) .beyzon-header { background: transparent; color: #fff; --page-fg: #fff; --page-bg: #151515; --page-border: #ffffff60; }
+body:has(:is(.home-banner-stage, .about-banner, .services-listing-banner)) .beyzon-header-brand::after { display: none; }
+body:has(:is(.home-banner-stage, .about-banner, .services-listing-banner)) .beyzon-header-brand { padding-right: 0; }
 
 /* Frame the supplied square artwork without modifying the logo file. */
 .brand .brand-artwork { position: relative; display: block; width: 100%; aspect-ratio: 4.7; overflow: hidden; background: #fff; }
@@ -42,8 +42,8 @@ html[data-theme='dark'] .brand .brand-artwork .brand-logo-dark { display: block;
 html[data-theme='dark'] .brand .brand-artwork,
 html[data-theme='dark'] .beyzon-header-brand .brand { background: transparent; }
 html[data-theme] body .beyzon-header-brand :is(.brand, .brand-artwork) { background: transparent; }
-body:has(:is(.home-banner-stage, .about-banner)) .beyzon-header .brand-artwork .brand-logo-light { display: none; }
-body:has(:is(.home-banner-stage, .about-banner)) .beyzon-header .brand-artwork .brand-logo-dark { display: block; }
+body:has(:is(.home-banner-stage, .about-banner, .services-listing-banner)) .beyzon-header .brand-artwork .brand-logo-light { display: none; }
+body:has(:is(.home-banner-stage, .about-banner, .services-listing-banner)) .beyzon-header .brand-artwork .brand-logo-dark { display: block; }
 html[data-theme] :is(.public-hero, .public-section) { border-color: var(--page-border); }
 html[data-theme] .home-cta { background: var(--page-raised); }
 html[data-theme] :is(.public-hero p, .content-card p, .content-card small, .scope-item p, .client-slider span) { color: var(--page-muted); }
@@ -70,8 +70,8 @@ html[data-theme='dark'] .beyzon-menu-trigger { border-color: #222; outline-color
 }
 .beyzon-theme-toggle:hover { background: var(--page-raised); }
 .beyzon-theme-toggle svg { width: 20px; height: 20px; }
-body:has(:is(.home-banner-stage, .about-banner)) .beyzon-header .beyzon-theme-toggle { background: #ffffff18; color: #fff; border-color: #ffffff60; }
-body:has(:is(.home-banner-stage, .about-banner)) .beyzon-header .beyzon-theme-toggle:hover { background: #ffffff30; }
+body:has(:is(.home-banner-stage, .about-banner, .services-listing-banner)) .beyzon-header .beyzon-theme-toggle { background: #ffffff18; color: #fff; border-color: #ffffff60; }
+body:has(:is(.home-banner-stage, .about-banner, .services-listing-banner)) .beyzon-header .beyzon-theme-toggle:hover { background: #ffffff30; }
 
 /* Scope snapshot styling to this theme reveal; leave navigation transitions alone. */
 html[data-theme-reveal]::view-transition-group(root) { animation: none; }

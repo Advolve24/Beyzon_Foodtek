@@ -27,7 +27,12 @@ export function serviceKeywords(row: Content): string[] {
   const secondary = Array.isArray(row.secondaryKeywords) ? row.secondaryKeywords : [];
   return [...new Set([primary, ...secondary].filter((value): value is string => typeof value === 'string').map(value => value.trim()).filter(Boolean))];
 }
-export const asset = (value: unknown) => value ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}${value}` : '';
+export const asset = (value: unknown) => {
+  const path = typeof value === 'string' ? value.trim() : '';
+  if (!path) return '';
+  if (/^(https?:\/\/|\/\/|data:|blob:)/i.test(path) || /^\/(images|videos|brand)\//.test(path)) return path;
+  return `${(process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000').replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+};
 export const routes: Record<string, { resource: string; title: string; description: string }> = {
   services: { resource: 'services', title: 'Our Services', description: 'Expertise across the food processing journey.' },
   projects: { resource: 'projects', title: 'Our Projects', description: 'Food processing facilities, brought to life.' },

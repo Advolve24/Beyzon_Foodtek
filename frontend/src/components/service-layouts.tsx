@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect, useId, type CSSProperties } from 'react';
 import { flushSync } from 'react-dom';
-import Image from 'next/image';
+import Image from './content-image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Minus, Plus } from 'lucide-react';
 import gsap from 'gsap';
@@ -23,8 +23,8 @@ export function ServiceRich({ value, className = '' }: { value?: string; classNa
 export function ServiceGeometry({ number }: { number?: number }) {
   return <div className="svc-geometry" aria-hidden="true"><svg viewBox="0 0 600 400" fill="none"><path data-svc-curve d="M-100 300C80-200 350 650 700 70M-100 330C80-170 350 680 700 100M-100 360C80-140 350 710 700 130" /><circle cx="300" cy="200" r="150" /><circle cx="300" cy="200" r="100" /><path d="M0 200H600M300 0V400" /></svg>{number !== undefined && <span>{String(number + 1).padStart(2, '0')}</span>}</div>;
 }
-export function ServiceMedia({ image, title = '', number, className = '' }: { image?: string; title?: string; number?: number; className?: string }) {
-  return image ? <div className={`svc-media ${className}`} data-svc-mask><Image unoptimized src={asset(image)} alt={title} width={1200} height={850} sizes="(max-width: 700px) 100vw, 60vw" /></div> : <ServiceGeometry number={number} />;
+export function ServiceMedia({ image, title = '', className = '' }: { image?: string; title?: string; number?: number; className?: string }) {
+  return <div className={`svc-media ${className}`} data-svc-mask><Image unoptimized src={asset(image)} alt={title} width={1200} height={850} sizes="(max-width: 700px) 100vw, 60vw" /></div>;
 }
 export function useServiceMotion(scope: React.RefObject<HTMLDivElement | null>, dependency: unknown) {
   useGSAP(() => {
@@ -172,7 +172,7 @@ export function StickyNumberJourney({ steps: source }: { steps: ServiceItem[] })
   return <div ref={root} className="svc-journey"><aside><div className="svc-rolling-number" style={{ '--svc-digits': Math.max(2, String(steps.length).length) } as CSSProperties} aria-hidden="true"><span style={{ transform: `translateY(-${active * 100 / steps.length}%)` }}>{steps.map((_, index) => <b key={index}>{String(index + 1).padStart(2, '0')}</b>)}</span></div><progress value={active + 1} max={steps.length} aria-label="Journey progress" /><nav aria-label="Journey steps">{steps.map((step, index) => <button type="button" key={index} aria-current={active === index ? 'step' : undefined} onClick={() => navigate(index)} aria-label={`Go to step ${index + 1}: ${step.title}`}>{String(index + 1).padStart(2, '0')}</button>)}</nav></aside><ol>{steps.map((step, index) => <li key={index} data-svc-step><span className="svc-step-label">Step {String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><ServiceRich value={step.description} /></li>)}</ol></div>;
 }
 export function SupportingServices({ section }: { section: ServiceSection }) {
-  return <div className="svc-supporting" data-svc-stagger>{(section.services || []).map(service => <Link key={service._id} href={`/services/${encodeURIComponent(service.slug)}`}><span>{service.serviceName}<small>{service.subtitle}</small></span>{service.thumbnailImage && <Image unoptimized src={asset(service.thumbnailImage)} alt="" width={200} height={140} />}<ArrowRight aria-hidden="true" /></Link>)}</div>;
+  return <div className="svc-supporting" data-svc-stagger>{(section.services || []).map(service => <Link key={service._id} href={`/services/${encodeURIComponent(service.slug)}`}><span>{service.serviceName}<small>{service.subtitle}</small></span><Image unoptimized src={asset(service.thumbnailImage)} alt="" width={200} height={140} /><ArrowRight aria-hidden="true" /></Link>)}</div>;
 }
 export function ServicePortfolio({ section }: { section: ServiceSection }) {
   return <PortfolioMarquee heading={section.heading || ''} description={section.description || ''} headingId={`service-heading-${section.id}`} rowCount={3} items={(section.portfolios || []).map(item => ({ id: item._id, title: item.name || '', image: asset(item.thumbnailImage || item.bannerImage), href: `/product-portfolio/${encodeURIComponent(item.slug)}`, description: item.description }))} />;

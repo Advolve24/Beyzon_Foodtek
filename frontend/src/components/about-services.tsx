@@ -1,19 +1,14 @@
-import Image from 'next/image';
+import Image from './content-image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { homeServiceItems } from '@/lib/home-service-items';
+import { publishedServices } from '@/lib/published-services';
+import { serviceListingItems } from '@/lib/service-catalogue';
 import GlassButton from './glass-button';
 import './about-services.css';
 
-const services = homeServiceItems.slice(0, 3).map(service => ({
-  id: service.title,
-  title: service.title,
-  image: service.image,
-  position: service.position,
-  href: '/services',
-}));
-
-export default function AboutServices() {
+export default async function AboutServices() {
+  const result = await publishedServices();
+  const services = serviceListingItems(result.data).slice(0, 3);
   return <section className="public-section about-services" aria-labelledby="about-services-title">
     <header className="about-services-heading">
       <div>
@@ -23,7 +18,7 @@ export default function AboutServices() {
       <GlassButton className="site-button" href="/services">Explore all services<ArrowRight size={18} aria-hidden="true" /></GlassButton>
     </header>
     <div className="about-services-grid">
-      {services.map(service => <Link className="about-service-card" href={service.href} key={service.id}>
+      {services.map(service => <Link className="about-service-card" href={`/services/${encodeURIComponent(service.slug)}`} key={service.slug}>
         <Image unoptimized fill src={service.image} alt="" sizes="(max-width: 700px) 80vw, 50vw" style={{ objectPosition: service.position }} />
         <span className="about-service-shade" aria-hidden="true" />
         <div className="about-service-caption">

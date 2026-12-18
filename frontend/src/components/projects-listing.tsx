@@ -5,7 +5,6 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { content } from '@/lib/content';
 import ProjectShell from './project-shell';
 import ProjectCard from './project-card';
-import ProjectCTA from './project-cta';
 
 export type ProjectSearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -48,6 +47,5 @@ export default async function ProjectsListing({ searchParams }: { searchParams?:
         {page < projects.pagination.pages && <Link href={href(category, page + 1)} aria-label="Next project page">Next<ChevronRight size={18} /></Link>}
       </nav>}
     </section>
-    <ProjectCTA />
   </ProjectShell>;
 }

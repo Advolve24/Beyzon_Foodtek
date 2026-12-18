@@ -1,11 +1,10 @@
-import Image from 'next/image';
+import Image from './content-image';
 import Link from 'next/link';
-import { Building2, CheckCircle2, Cog, Factory, Layers, MapPin } from 'lucide-react';
+import { Building2, CheckCircle2, Cog, Layers, MapPin } from 'lucide-react';
 import { asset, titleOf, type Content } from '@/lib/content';
 import { projectCategories, projectProducts } from '@/lib/project-view';
 import ProjectShell from './project-shell';
 import ProjectCarousel from './project-carousel';
-import ProjectCTA from './project-cta';
 import ProjectEnquiry from './project-enquiry';
 
 function ProjectWaves() {
@@ -38,12 +37,12 @@ export default function ProjectDetail({ project }: { project: Content }) {
       <div className="project-detail-hero-content"><div className="project-detail-intro"><h1 className="heading-detail">{title}</h1>{subtitle && <p className="project-detail-subtitle">{subtitle}</p>}
         <div className="project-client-meta"><span><Building2 size={21} /><span><span className="project-visually-hidden">Client: </span>{String(project.clientName)}</span></span>{project.location && <span><MapPin size={21} />{String(project.location)}</span>}</div>
       </div>
-        {(project.clientLogo || project.brandName) && <div className="project-client-brand">{project.clientLogo ? <Image unoptimized src={asset(project.clientLogo)} width={260} height={140} alt={String(project.brandName || project.clientName)} /> : <span>{String(project.brandName)}</span>}</div>}
+        {(project.clientLogo || project.brandName) && <div className="project-client-brand">{project.clientLogo ? <Image unoptimized src={asset(project.clientLogo)} fallback="/images/placeholders/company.svg" width={260} height={140} alt={String(project.brandName || project.clientName)} /> : <span>{String(project.brandName)}</span>}</div>}
       </div>
     </section>
 
-    {products.length > 0 && <ProjectCarousel title="Products handled." kind="products">{products.map((product, index) => <article className={`project-product ${product.image ? '' : 'project-product-text'}`} key={`${product.name}-${index}`}>
-      {product.image ? <Image unoptimized src={asset(product.image)} width={250} height={280} alt="" /> : <Factory size={29} strokeWidth={1.2} aria-hidden />}
+    {products.length > 0 && <ProjectCarousel title="Products handled." kind="products">{products.map((product, index) => <article className="project-product" key={`${product.name}-${index}`}>
+      <Image unoptimized src={asset(product.image)} width={250} height={280} alt="" />
       <h3 className="heading-product">{product.name}</h3>
     </article>)}</ProjectCarousel>}
 
@@ -54,6 +53,5 @@ export default function ProjectDetail({ project }: { project: Content }) {
     {gallery.length > 0 && <ProjectCarousel title="Project gallery." kind="gallery">{gallery.map((image, index) => <Image unoptimized src={asset(image)} width={800} height={440} alt={`${title} gallery ${index + 1}`} key={`${image}-${index}`} />)}</ProjectCarousel>}
 
     <ProjectEnquiry projectId={String(project._id)} />
-    <ProjectCTA detail />
   </ProjectShell>;
 }

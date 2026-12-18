@@ -1,6 +1,7 @@
 import GlassButton from './glass-button';
 import { RevealSection } from './reveal-hydration';
 import Link from 'next/link';
+import ContentImage from './content-image';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { asset, content, titleOf } from '@/lib/content';
 
@@ -33,8 +34,7 @@ export default async function HomeBlog() {
     <div className="home-end-blog-grid">
       {articles.map(article => <article className="home-end-article" key={article.id}><Link href={article.href}>
         <div className="home-end-article-image">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {article.image && <img src={article.image} alt="" width={800} height={540} loading="lazy" />}
+          <ContentImage unoptimized src={article.image} fallback="/images/project-production-hd.jpg" alt="" width={800} height={540} loading="lazy" />
         </div>
         <span className="home-end-article-arrow circular-reveal-button" data-reveal-tone="light" aria-hidden="true"><ArrowUpRight size={23} /><span className="circular-reveal-fill pointer-events-none absolute inset-0 -z-10" /></span>
         <div className="home-end-article-content">

@@ -6,10 +6,12 @@ import { ArrowUpRight } from 'lucide-react';
 import GlassButton from './glass-button';
 import { useRevealHydrated } from './reveal-hydration';
 import './home-portfolio-grid.css';
+import { mediaWithPreviews, portfolioPreviews } from '@/lib/home-media-previews';
 
 type PortfolioItem = { id: string; title: string; image: string; href: string };
 
-export default function HomePortfolioGrid({ items, error }: { items: PortfolioItem[]; error?: string }) {
+export default function HomePortfolioGrid({ items: publishedItems, error }: { items: PortfolioItem[]; error?: string }) {
+  const items = mediaWithPreviews(publishedItems, portfolioPreviews, error);
   const scene = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
   const frame = useRef<HTMLDivElement>(null);
@@ -25,7 +27,7 @@ export default function HomePortfolioGrid({ items, error }: { items: PortfolioIt
     const stage = section.current;
     const viewport = rail.current;
     const track = viewport?.querySelector<HTMLElement>('.home-portfolio-film-track');
-    if (!wrapper || !stage || !viewport || !track || error || !items.length) return;
+    if (!wrapper || !stage || !viewport || !track || !items.length) return;
     const desktop = window.matchMedia('(min-width: 1024px) and (min-height: 650px) and (pointer: fine)');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let animation = 0;
@@ -138,13 +140,13 @@ export default function HomePortfolioGrid({ items, error }: { items: PortfolioIt
       <h2 id="home-product-portfolio-title">Made possible. Made with Beyzon.</h2>
       <p className="home-portfolio-description">Thoughtful engineering, brought to life across the food we make every day.</p>
     </header>
-    {error ? <p className="home-portfolio-feedback" role="status">Product Portfolio is temporarily unavailable. Please try again shortly.</p> : !items.length ? <p className="home-portfolio-feedback" role="status">Our Product Portfolio is being updated. Explore it again soon.</p> : <>
+    <>
       <div ref={rail} className="home-portfolio-film" tabIndex={0} role="region" aria-label="Product Portfolio images. Scroll to explore categories.">
         <div className="home-portfolio-film-track">
           {items.map((item, index) => <Link key={item.id} href={item.href} className="home-portfolio-film-card" data-active={active === index ? 'true' : undefined} tabIndex={active === index ? 0 : -1} aria-label={`Explore ${item.title}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={item.image || '/images/projects-plant.png'} alt={item.title} width={1000} height={650} loading="lazy" decoding="async" onError={event => {
-              if (!event.currentTarget.src.endsWith('/images/projects-plant.png')) event.currentTarget.src = '/images/projects-plant.png';
+            <img src={item.image || '/images/project-processing-hd.jpg'} alt={item.title} width={1000} height={650} loading="lazy" decoding="async" onError={event => {
+              if (!event.currentTarget.src.endsWith('/images/project-processing-hd.jpg')) event.currentTarget.src = '/images/project-processing-hd.jpg';
             }} />
           </Link>)}
         </div>
@@ -160,6 +162,7 @@ export default function HomePortfolioGrid({ items, error }: { items: PortfolioIt
       </div>
       <span className="home-portfolio-frame-label">Food. Possibilities. Progress.</span>
       <p className="sr-only" role="status" aria-live="polite">{current?.title}</p>
-    </>}
+      {items === portfolioPreviews && <p className="sr-only" role="status">Showing portfolio preview images until published categories are available.</p>}
+    </>
   </section></div>;
 }

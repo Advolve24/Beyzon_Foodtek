@@ -86,7 +86,7 @@ html .home-end-cta .home-end-pill.circular-reveal-button[data-reveal-tone]:is(:h
 /* The CTA and footer share one continuous frame. */
 .home-end-footer { margin: 0 8% 24px; padding: 0 clamp(24px, 3vw, 44px) 16px; border: 1px solid #ffffff12; border-top: 0; border-radius: 0 0 24px 24px; background: #0b0b0b; color: #fff; }
 .site-main:not(:has(> .home-end-cta-wrap)) + .home-end-footer,
-.project-site > .home-end-footer { margin-top: var(--section-space); padding-top: 44px; border-top: 1px solid #ffffff12; }
+.project-site:has(> main:not(:has(> .home-end-cta-wrap))) > .home-end-footer { margin-top: var(--section-space); padding-top: 44px; border-top: 1px solid #ffffff12; }
 .home-end-footer-grid { display: grid; grid-template-columns: .85fr .8fr 1.6fr .8fr .9fr; align-items: start; gap: 24px; padding: 16px 0 24px; }
 .home-end-footer-brand { position: relative; margin-top: -44px; padding: 16px 20px; border: 1px solid var(--page-border); border-radius: 18px; background: var(--page-surface); color: var(--page-fg); text-align: center; box-shadow: 0 18px 48px #0002; }
 .home-end-footer-brand > a:first-child { display: block; width: 220px; max-width: 100%; margin: 0 auto 20px; }
