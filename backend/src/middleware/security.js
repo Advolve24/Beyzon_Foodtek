@@ -9,7 +9,10 @@ export async function authenticate(req, res, next) {
     const admin = await models.admins.findById(payload.sub);
     if (!admin || admin.tokenVersion !== payload.version) throw new ApiError(401, 'Session expired.');
     req.admin = admin; next();
-  } catch (error) { next(error.status ? error : new ApiError(401, 'Session expired. Please sign in.')); }
+  } catch (error) {
+    if (['JsonWebTokenError', 'TokenExpiredError', 'NotBeforeError'].includes(error.name)) return next(new ApiError(401, 'Session expired. Please sign in.'));
+    next(error);
+  }
 }
 export function errorHandler(error, req, res, next) {
   if (res.headersSent) return next(error);

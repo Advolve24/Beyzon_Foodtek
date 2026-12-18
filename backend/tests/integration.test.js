@@ -49,6 +49,11 @@ test('full authenticated CRUD, public visibility, references, uploads, counts an
     const login = await request('/api/auth/login', 'POST', { email: 'test@example.com', password: 'test-password-1234' }, false);
     assert.equal(login.status, 200); token = login.result.token;
     assert.equal((await request('/api/auth/me')).result.admin.email, 'test@example.com');
+    const renewed = await request('/api/auth/refresh', 'POST');
+    assert.equal(renewed.status, 200);
+    assert.equal(typeof renewed.result.token, 'string');
+    token = renewed.result.token;
+    assert.equal((await request('/api/auth/me')).status, 200);
     await models.admins.create({ fullName: 'Username Administrator', email: 'beyzonfoodtek', passwordHash: await bcrypt.hash('username-login-test', 12) });
     const usernameLogin = await request('/api/auth/login', 'POST', { email: ' BEYZONFOODTEK ', password: 'username-login-test' }, false);
     assert.equal(usernameLogin.status, 200); assert.equal(usernameLogin.result.admin.email, 'beyzonfoodtek');
@@ -249,5 +254,5 @@ test('full authenticated CRUD, public visibility, references, uploads, counts an
     for (const resource of ['jobApplications', 'projects', 'blogs', 'teamMembers', 'jobs', 'blogCategories', 'productCategories', 'clients']) assert.equal((await request(`/api/admin/${resource}/${created[resource]._id}`, 'DELETE')).status, 204);
     for (const service of (await request('/api/admin/services')).result.data) assert.equal((await request(`/api/admin/services/${service._id}`, 'DELETE')).status, 204);
   });
-  await t.test('logout revokes JWT', async () => { assert.equal((await request('/api/auth/logout', 'POST')).status, 200); assert.equal((await request('/api/auth/me')).status, 401); });
+  await t.test('logout revokes JWT', async () => { assert.equal((await request('/api/auth/logout', 'POST')).status, 200); assert.equal((await request('/api/auth/me')).status, 401); assert.equal((await request('/api/auth/refresh', 'POST')).status, 401); });
 });
